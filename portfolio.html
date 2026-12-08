@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bani · Developer, Data Analyst & Language Tech Builder</title>
+<meta name="claude:search" content="Personal portfolio website of Bani, an MCA student and BCA graduate working in Python, SQL and Power BI. Four pages: home, projects, bhasha (Bhojpuri, Magahi, Angika language corner) and about. Neon tech look with falling binary code. Also known as a developer portfolio or resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap">
+<style>
+:root{--bg:#070914;--card:rgba(20,24,48,.62);--line:rgba(140,160,255,.18);--tx:#eef0ff;--mut:#9aa3cc;--a:#3dffb0;--b:#a46bff;--c:#ff5fb7;--rain:61,255,176;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070914}}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5ff;--card:rgba(255,255,255,.75);--line:rgba(80,70,160,.2);--tx:#14163a;--mut:#555b88;--a:#008a5e;--b:#6a35d6;--c:#c4217f;--rain:106,53,214}}
+:root[data-theme="dark"]{--bg:#070914}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Space Grotesk','Noto Sans Devanagari',system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.35;pointer-events:none}
+body::before{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(600px 400px at 85% 10%,rgba(164,107,255,.25),transparent),radial-gradient(500px 400px at 10% 90%,rgba(61,255,176,.15),transparent);pointer-events:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;backdrop-filter:blur(14px);background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:.08em;color:var(--a);text-decoration:none}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;padding:6px 14px;border-radius:99px;font-size:.92rem;transition:.2s}
+.links a:hover,.links a.on{color:var(--tx);background:linear-gradient(90deg,rgba(61,255,176,.18),rgba(164,107,255,.22));box-shadow:inset 0 0 0 1px var(--line)}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:40px 5vw 70px}
+section.pg{display:none;animation:in .5s ease}
+section.pg.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;min-height:68vh}
+.tag{font-family:ui-monospace,Menlo,monospace;color:var(--a);font-size:.9rem}
+h1{font-size:clamp(3rem,9vw,6rem);line-height:1;margin:.15em 0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .3em}
+h2 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.3rem;min-height:2em}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--a);vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+p{color:var(--mut)}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;margin:8px 10px 0 0;transition:.2s}
+.b1{background:linear-gradient(90deg,var(--a),var(--b));color:#07091a}
+.b2{border:1px solid var(--line);color:var(--tx);background:var(--card)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(164,107,255,.35)}
+.frame{position:relative;border-radius:28px;padding:3px;background:linear-gradient(140deg,var(--a),var(--b),var(--c));box-shadow:0 0 60px rgba(164,107,255,.4);max-width:380px;justify-self:center}
+.frame img{display:block;width:100%;border-radius:26px}
+.chip{position:absolute;padding:6px 12px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);color:var(--tx);animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(12px);transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:var(--a)}
+.stat b{display:block;font-size:2.2rem;color:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pill{padding:5px 13px;border-radius:99px;border:1px solid var(--line);font-size:.85rem;color:var(--tx);background:rgba(164,107,255,.12)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.flow i{font-style:normal;color:var(--a)}
+.flow span{padding:8px 12px;border-radius:10px;border:1px dashed var(--a);color:var(--tx)}
+ul{padding-left:1.1em;color:var(--mut)}li{margin:6px 0}
+.dev{font-family:'Noto Sans Devanagari',sans-serif;font-size:2.3rem;font-weight:700;line-height:1.2;background:linear-gradient(90deg,var(--c),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.say{margin-top:12px;padding:12px;border-radius:12px;background:rgba(61,255,176,.08);border-left:3px solid var(--a);color:var(--tx)}
+.say small{display:block;color:var(--mut)}
+.tl{border-left:2px solid var(--line);padding-left:20px;margin:18px 0}
+.tl div{margin-bottom:18px;position:relative}
+.tl div::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.tl b{color:var(--tx)}
+footer{position:relative;z-index:1;text-align:center;padding:30px 5vw 40px;color:var(--mut);border-top:1px solid var(--line)}
+footer a{color:var(--a);text-decoration:none;margin:0 10px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.frame{order:-1;max-width:260px}.links a{padding:5px 10px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas>
+<nav><a class="logo" href="#home">&lt;BANI/&gt;</a>
+<div class="links"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#bhasha">Bhasha भाषा</a><a href="#about">About</a></div></nav>
+<main>
+
+<section class="pg" id="home">
+<div class="hero">
+<div>
+<div class="tag">&gt; नमस्ते, world_</div>
+<h1>BANI</h1>
+<div class="role"><span id="typed"></span><span class="cur"></span></div>
+<p>MCA student who loves turning data into decisions and code into tools that speak people’s own language. I build with Python, SQL and Power BI, and I care about technology for social impact.</p>
+<a class="btn b1" href="#projects">See my work →</a><a class="btn b2" href="#about">Hire me</a>
+</div>
+<div class="frame"><img src="__IMG__" alt="Profile of a woman overlaid with glowing binary code">
+<span class="chip" style="top:8%;left:-14%">Python</span>
+<span class="chip" style="top:42%;right:-12%;animation-delay:-1s">SQL</span>
+<span class="chip" style="bottom:14%;left:-10%;animation-delay:-2s">Power BI</span>
+<span class="chip" style="bottom:-3%;right:6%;animation-delay:-3s">भोजपुरी</span></div>
+</div>
+<div class="stats">
+<div class="card stat"><b>11</b>languages in my translator</div>
+<div class="card stat"><b>5,000</b>characters per translation</div>
+<div class="card stat"><b>5</b>certifications &amp; simulations</div>
+<div class="card stat"><b>100%</b>offline-first design</div>
+</div>
+</section>
+
+<section class="pg" id="projects">
+<h2>Featured <span>project</span></h2>
+<p>Software that works where the internet doesn’t, and speaks the languages people actually use at home.</p>
+<div class="card">
+<div class="tag">// flagship</div>
+<h2 style="margin-top:6px">Language Translator</h2>
+<p>A multilingual, offline-first translator built for Indian languages, including ones that mainstream tools often skip.</p>
+<div class="pills"><span class="pill">English</span><span class="pill">Hindi</span><span class="pill">Bhojpuri</span><span class="pill">Maithili</span><span class="pill">Magahi</span><span class="pill">Angika</span><span class="pill">Marathi</span><span class="pill">Gujarati</span><span class="pill">Bengali</span><span class="pill">Tamil</span><span class="pill">Telugu</span></div>
+<div class="tag">offline engine layers</div>
+<div class="flow"><span>Saved answers</span><i>→</i><span>Word list</span><i>→</i><span>Argos engine</span><i>→</i><span>Letter converter</span></div>
+<div class="grid">
+<div><b>Hinglish Mode</b><p>Type Hindi in English letters and get proper translations, up to 5,000 characters.</p></div>
+<div><b>Voice in, voice out</b><p>Voice input, spoken results, Listen and Auto-Speak features.</p></div>
+<div><b>Names support</b><p>Handles personal names sensibly instead of mangling them.</p></div>
+<div><b>Admin Login</b><p>A separate admin area to review, manage and improve translations over time.</p></div>
+</div></div>
+<h2 style="margin-top:44px">Experience &amp; <span>certifications</span></h2>
+<div class="grid">
+<div class="card"><b>Data Analytics Virtual Experience</b><p>Forage · July 2026</p></div>
+<div class="card"><b>GenAI Powered Data Analytics</b><p>Tata · Job Simulation</p></div>
+<div class="card"><b>Data Analytics</b><p>Deloitte Australia · Job Simulation</p></div>
+<div class="card"><b>Critical Thinking in the AI Era</b><p>HP LIFE</p></div>
+<div class="card"><b>Claude 101</b><p>Certificate of Completion</p></div>
+<div class="card"><b>Claude Cowork</b><p>Certification</p></div>
+</div>
+</section>
+
+<section class="pg" id="bhasha">
+<div class="tag">&gt; ./nerd_out --linguistics</div>
+<h2>Bhasha <span>भाषा</span> corner</h2>
+<p>I grew up in Bihar, where one sentence can change flavour every few kilometres. Bhojpuri, Magahi and Angika are rich, living languages, yet they are barely represented in technology. I want to change that, one word list at a time.</p>
+<div class="grid">
+<div class="card"><div class="dev">भोजपुरी</div><b>Bhojpuri</b><p>Spoken across western Bihar and eastern Uttar Pradesh, famous for its warmth, folk songs and humour.</p>
+<div class="say">का हाल बा?<small>Kaa haal baa? · How are you?</small></div></div>
+<div class="card"><div class="dev">मगही</div><b>Magahi</b><p>The language of the old Magadh region around Gaya and Patna, with deep roots in Bihar’s history.</p>
+<div class="say">की हाल हइ?<small>Ki haal hai? · How are you?</small></div></div>
+<div class="card"><div class="dev">अंगिका</div><b>Angika</b><p>The voice of the ancient Anga region around Bhagalpur, where I did my BCA.</p>
+<div class="say">की हाल छै?<small>Ki haal chhai? · How are you?</small></div></div>
+</div>
+<div class="card" style="margin-top:20px"><b>Why it matters</b>
+<ul><li>Low-resource languages need word lists, examples and people who actually speak them.</li><li>Offline-first tools reach people with weak or no internet.</li><li>Every correction in my Admin panel makes the translator a little smarter and a little more respectful of the language.</li></ul>
+<p style="font-size:.85rem">Sample phrases are illustrative; spellings and words vary from village to village.</p></div>
+</section>
+
+<section class="pg" id="about">
+<h2>About <span>me</span></h2>
+<p>MCA final-year student and BCA graduate with skills in Python, SQL and Power BI. I build multilingual, offline-first software and I’m looking for opportunities in software development, data and technology for social impact.</p>
+<div class="grid">
+<div class="card"><b>Programming &amp; Database</b><div class="pills"><span class="pill">Python</span><span class="pill">SQL</span></div></div>
+<div class="card"><b>Data Analytics</b><div class="pills"><span class="pill">Data Analysis</span><span class="pill">Power BI</span><span class="pill">Excel</span></div></div>
+<div class="card"><b>Development &amp; Design</b><div class="pills"><span class="pill">App Development</span><span class="pill">UI Design</span></div></div>
+<div class="card"><b>AI</b><div class="pills"><span class="pill">Artificial Intelligence</span><span class="pill">Machine Learning</span></div></div>
+</div>
+<h2 style="margin-top:40px">Education</h2>
+<div class="tl">
+<div><b>Master of Computer Applications (MCA)</b><br>Mahatma Gandhi Antarrashtriya Hindi Vishwavidyalaya, Wardha<br><small>July 2025 – June 2027 (expected)</small></div>
+<div><b>Bachelor of Computer Applications (BCA)</b><br>Tilka Manjhi Bhagalpur University<br><small>December 2021 – December 2024</small></div>
+</div>
+<div class="card"><b>Languages I speak</b><div class="pills"><span class="pill">Hindi · Native / Bilingual</span><span class="pill">English · Professional Working</span></div></div>
+<div class="card" style="margin-top:18px;text-align:center"><h2 style="margin-bottom:6px">Let’s build something <span>together</span></h2>
+<p>Open to internships, full-time roles and collaborations.</p>
+<a class="btn b1" href="mailto:banisah256@gmail.com">Email me</a><a class="btn b2" href="https://linkedin.com/in/bani1">LinkedIn</a><a class="btn b2" href="https://github.com/banisah256-alt">GitHub</a></div>
+</section>
+</main>
+<footer>Bihar, India · <a href="mailto:banisah256@gmail.com">banisah256@gmail.com</a><a href="https://linkedin.com/in/bani1">LinkedIn</a><a href="https://github.com/banisah256-alt">GitHub</a><br><small>Built with Python brain, Bihari heart.</small></footer>
+<script>
+const ids=['home','projects','bhasha','about'];
+function route(){let h=location.hash.slice(1);if(!ids.includes(h))h='home';
+ids.forEach(i=>document.getElementById(i).classList.toggle('on',i===h));
+document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+const roles=['Software Developer','Data Analyst','Language Tech Builder','Bhojpuri · Magahi · Angika fan'];
+let r=0,c=0,d=false;const t=document.getElementById('typed');
+(function tick(){const w=roles[r];t.textContent=w.slice(0,c);
+if(!d&&c===w.length){d=true;return setTimeout(tick,1400)}
+if(d&&c===0){d=false;r=(r+1)%roles.length}
+c+=d?-1:1;setTimeout(tick,d?35:70)})();
+const cv=document.getElementById('rain'),x=cv.getContext('2d');let cols,drops;
+function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/18);drops=Array(cols).fill(0).map(()=>Math.random()*-50)}
+size();addEventListener('resize',size);
+function draw(){const rgb=getComputedStyle(document.documentElement).getPropertyValue('--rain').trim()||'61,255,176';
+x.clearRect(0,0,cv.width,cv.height);x.font='16px monospace';
+for(let i=0;i<cols;i++){x.fillStyle='rgba('+rgb+','+(.25+Math.random()*.5)+')';
+x.fillText(Math.random()>.5?'1':'0',i*18,drops[i]*18);
+if(drops[i]*18>cv.height&&Math.random()>.975)drops[i]=0;drops[i]+=.35}}
+setInterval(draw,60);
+</script>
+</body>
+</html>
